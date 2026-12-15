@@ -49,9 +49,23 @@ def _yt_opts(outtmpl: str, fmt: str, progress_hook=None) -> dict:
         "noplaylist": True,
         "quiet": True,
         "no_warnings": True,
+        "geo_bypass": True,
+        "nocheckcertificate": True,
         "js_runtimes": {"node": {}},
         "remote_components": ["ejs:github"],
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["tv_embedded", "web_safari", "ios", "android", "web"],
+            }
+        },
     }
+    cookies_env = os.environ.get("YT_COOKIES", "").strip()
+    if cookies_env:
+        cookies_path = os.path.join(TEMP_DIR, "cookies.txt")
+        if not os.path.exists(cookies_path):
+            with open(cookies_path, "w", encoding="utf-8") as cf:
+                cf.write(cookies_env)
+        opts["cookiefile"] = cookies_path
     if progress_hook is not None:
         opts["progress_hooks"] = [progress_hook]
     return opts
