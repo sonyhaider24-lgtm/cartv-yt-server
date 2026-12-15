@@ -47,12 +47,17 @@ def _yt_opts(outtmpl: str, fmt: str, progress_hook=None) -> dict:
         "format": fmt,
         "outtmpl": outtmpl,
         "noplaylist": True,
-        "quiet": True,
-        "no_warnings": True,
+        "quiet": False,
+        "no_warnings": False,
         "geo_bypass": True,
         "nocheckcertificate": True,
         "js_runtimes": {"node": {}},
         "remote_components": ["ejs:github"],
+        "extractor_args": {
+            "youtubepot-bgutilhttp": {
+                "base_url": ["http://127.0.0.1:4416"],
+            }
+        },
     }
     cookies_env = os.environ.get("YT_COOKIES", "").strip()
     if cookies_env:

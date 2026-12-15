@@ -1,1 +1,2 @@
 yt-dlp>=2026.12.12
+bgutil-ytdlp-pot-provider
