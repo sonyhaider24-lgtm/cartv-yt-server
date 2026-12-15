@@ -53,11 +53,6 @@ def _yt_opts(outtmpl: str, fmt: str, progress_hook=None) -> dict:
         "nocheckcertificate": True,
         "js_runtimes": {"node": {}},
         "remote_components": ["ejs:github"],
-        "extractor_args": {
-            "youtube": {
-                "player_client": ["tv_embedded", "web_safari", "ios", "android", "web"],
-            }
-        },
     }
     cookies_env = os.environ.get("YT_COOKIES", "").strip()
     if cookies_env:
